@@ -1,6 +1,5 @@
 import json
 
-
 def read_raw_corpus(path):
     with open(path, "r") as file:
         corpus = file.read()
