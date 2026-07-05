@@ -77,17 +77,25 @@ def map_token_ids(sorted_freq_dict):
     return token_id_dict
 
 
-def save_vocab(path, token_id_dict):
+def reverse_token_dict(token_id_dict):
+
+    reversed_id_dict = {value: key for key, value in token_id_dict.items()}
+
+    return reversed_id_dict
+
+
+def save_vocab(path, token_id_dict, reversed_id_dict):
     tokenizer_json = {
-    "special_tokens": {
-        "<url>": token_id_dict["<url>"],
-        "<unk>": token_id_dict["<unk>"]
-    },
-    "normalization_rules": {
-        "lowercase": True,
-        "remove_urls": True
-    },
-    "vocab": token_id_dict
+        "special_tokens": {
+            "<url>": token_id_dict["<url>"],
+            "<unk>": token_id_dict["<unk>"]
+        },
+        "normalization_rules": {
+            "lowercase": True,
+            "remove_urls": True
+        },
+        "vocab": token_id_dict,
+        "vocab_map": reversed_id_dict
     }
 
     with open(path, "w") as f:
@@ -100,4 +108,5 @@ if __name__ == "__main__":
     split_corpus = whitespace_split(lower_corpus)
     freq_dict = calc_token_freq(split_corpus)
     token_id_map = map_token_ids(freq_dict)
-    save_vocab("tokenizer/vocab_v1.json", token_id_map)
+    revered_id_map = reverse_token_dict(token_id_map)
+    save_vocab("research/tokenizer/vocab_v2.json", token_id_map, revered_id_map)

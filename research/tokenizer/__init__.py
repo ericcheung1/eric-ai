@@ -1,5 +1,5 @@
-import tokenizer.vocab_builder_v1 as vb
-import tokenizer.tokenizer_v1 as tokenizer_v1
+import research.tokenizer.vocab_builder_v1 as vb
+import research.tokenizer.tokenizer_v1 as tokenizer_v1
 
 def tokenize(corpus_path, vocab_path):
     """Applies tokenizer rules then assigns IDs to the corpus"""

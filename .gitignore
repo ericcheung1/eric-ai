@@ -10,5 +10,7 @@ wheels/
 .venv
 
 # Others
+research/misc/
+research/weights
 dev/
 .env

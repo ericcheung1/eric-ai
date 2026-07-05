@@ -1,4 +1,4 @@
-import tokenizer.vocab_builder_v1 as vb
+import research.tokenizer.vocab_builder_v1 as vb
 import json
 
 def read_vocab_json(path):
