@@ -10,14 +10,14 @@ class SlidingWindowDataset(Dataset):
     def __len__(self):
         if len(self.token_ids) <= self.context_size:
             return 0
-        return (len(self.token_ids) - self.context_size) // self.stride
+        return (len(self.token_ids) - self.context_size - 1) // self.stride
         
     def __getitem__(self, idx):
         start_idx = idx * self.stride
         end_idx = start_idx + self.context_size
 
         x = self.token_ids[start_idx:end_idx]
-        y = self.token_ids[end_idx]
+        y = self.token_ids[start_idx+1:end_idx+1]
 
         return x, y
     
