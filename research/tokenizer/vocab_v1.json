@@ -1,4 +1,5 @@
 {
+  "vocab_size": 13366,
   "special_tokens": {
     "<url>": 13364,
     "<unk>": 13365

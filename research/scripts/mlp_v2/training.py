@@ -6,18 +6,12 @@ import torch.nn as nn
 import torch
 
 from research.models.mlp_v2 import DeepNarrow
-from research.models.mlp_v1 import MyModel
 corpus_path = "data/corpus_v1.txt"
 vocab_path = "research/tokenizer/vocab_v1.json"
 
 # initialize model
 
-vocab_size = len(
-    read_vocab_json(
-        path=vocab_path
-    )["vocab"]
-)
-
+vocab_size = read_vocab_json(path=vocab_path)["vocab_size"]
 model = DeepNarrow(vocab_size=vocab_size)
 cross_entropy = nn.CrossEntropyLoss()
 optimizer = torch.optim.Adam(
@@ -70,4 +64,4 @@ for batch_idx, (inputs, target) in enumerate(dataloader):
     optimizer.step()
 
 
-torch.save(model.state_dict(), "research/weights/eric_ai_v2_1.pt")
+torch.save(model.state_dict(), "research/weights/eric_ai_v1.pt")
