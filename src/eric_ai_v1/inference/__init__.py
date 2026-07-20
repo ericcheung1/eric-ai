@@ -60,7 +60,7 @@ def generate(model, tokenized_input, token_map_path=token_map_path, max_generati
             next_token_idx = torch.multinomial(probs, num_samples=1).item()
             # next_token_idx = torch.argmax(probs, dim=-1).item()
             
-            next_token = token_map[next_token_idx]
+            next_token = token_map["token_map"][str(next_token_idx)]
 
             tokenized_input.append(next_token_idx)
             output.append(next_token)

@@ -1,6 +1,8 @@
-import src.eric_ai_v1.tokenizer.utils as utils
+import eric_ai_v1.tokenizer.utils as utils
 
-def tokenize(input, vocab_path):
+vocab_path = "eric_ai_v1/tokenizer/vocab_v1.json"
+
+def tokenize(input, vocab_path=vocab_path):
     """
     Applies tokenizer rules then assigns IDs 
     to the corpus. Returns a list of token IDs.

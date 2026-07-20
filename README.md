@@ -1,6 +1,6 @@
-## Eric AI — Tiny Language Model Project
+## Eric AI - Tiny Language Models
 
-This is an attempt at training custom and end‑to‑end miniature language models. Eric AI is not based on any existing LM framework with most components (tokenizer, dataset, model, training loop, inference loop) made to understand how language models actually work at a lower level.
+This is an attempt at training custom and end‑to‑end generative tiny language models. Eric AI and most of its components (tokenizer, dataset, model, training loop, inference loop) are made to understand how language models work at a lower level.
 
 
 The project includes:
