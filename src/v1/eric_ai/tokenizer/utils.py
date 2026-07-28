@@ -45,7 +45,7 @@ def whitespace_split(corpus):
 def read_json(path):
     """Reads JSON into memory."""
     
-    with open(path, "r") as file:
+    with open(path, "r", encoding="utf-8") as file:
         vocab = json.load(file)
     
     return vocab

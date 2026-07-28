@@ -70,9 +70,8 @@ def generate(model, tokenized_input, max_generation=50):
         for _ in range(max_generation):
 
             input_tokens = tokenized_input[-8:]
-            print("input tokens", input_tokens)
+
             input = torch.tensor(data=input_tokens, dtype=torch.long).unsqueeze(0)
-            # input = input.unsqueeze(dim=0)
 
             # logits shape: (1, current_sequence_length, vocab_size)
             logits = model(input)

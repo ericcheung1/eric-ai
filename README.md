@@ -41,3 +41,23 @@ A deep, position-wise Autoregressive Residual MLP architecture for sequential te
 - Prediction Objective: Predicts target tokens in parallel across sequences using flattened Cross-Entropy Loss
 
 - Inference Engine: Features a custom autoregressive generation loop using multinomial sampling and a sliding context window
+
+## Try it yourself
+
+To try out the inference loop, download it as a Python package by using command:
+
+```
+pip install "git+https://github.com/ericcheung1/eric-ai.git#subdirectory=src/v1" --extra-index-url https://download.pytorch.org/whl/cpu
+```
+
+Use the following snippet to get started.
+
+```
+import eric_ai
+
+model = eric_ai.initialize_model()
+prompt = eric_ai.accept_prompt()
+text = eric_ai.generate(model=model, tokenized_input=prompt)
+
+print(text)
+```
