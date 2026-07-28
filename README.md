@@ -17,6 +17,7 @@ The project includes:
 
 
 ## Tokenizer V1
+
 A minimal rule‑based tokenizer designed for simplicity and control.
 
 Rules:
@@ -30,3 +31,13 @@ Rules:
 - `<unk>` tag for unkown tokens
 
 This produces a small, predictable vocabulary suitable for tiny models.
+
+## Model V1
+
+A deep, position-wise Autoregressive Residual MLP architecture for sequential text prediction. 
+
+- Architecture: 16 residual blocks featuring pre-layer normalization, GELU non-linear activations, and residual connections ($d_{model} = 64$, hidden $d_{ff} = 128$)
+
+- Prediction Objective: Predicts target tokens in parallel across sequences using flattened Cross-Entropy Loss
+
+- Inference Engine: Features a custom autoregressive generation loop using multinomial sampling and a sliding context window

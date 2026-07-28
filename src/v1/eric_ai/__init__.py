@@ -1,10 +1,30 @@
-import torch
-from eric_ai_v1.inference.model import DeepNarrow
-from eric_ai_v1.tokenizer import tokenize
-from eric_ai_v1.tokenizer.utils import read_json
+from .tokenizer.utils import lowercase, whitespace_split, assign_token_ids, read_json
+from importlib.resources import files
 
-token_map_path = "eric_ai_v1/tokenizer/token_map_v1.json"
-weight_path = "eric_ai_v1/inference/eric_ai_v1.pt"
+def tokenize(input):
+    """
+    Applies tokenizer rules then assigns IDs 
+    to the corpus. Returns a list of token IDs.
+    """
+
+    tokenizer_dir = files("eric_ai.tokenizer").joinpath("vocab_v1.json")
+
+    lowered_input = lowercase(corpus=input)
+    split_input = whitespace_split(corpus=lowered_input)
+
+    vocab_map = read_json(path=tokenizer_dir)
+
+    token_ids = assign_token_ids(
+        corpus=split_input, 
+        vocab=vocab_map
+    )
+
+    return token_ids
+
+
+import torch
+from .inference.model import DeepNarrow
+
 
 def accept_prompt():
     """
@@ -18,12 +38,15 @@ def accept_prompt():
     return tokenized_prompt
 
 
-def initialize_model(token_map_path=token_map_path, weight_path=weight_path):
+def initialize_model():
     """
     Initializes trained model with path to token map and 
     trained weight file. Returns a initialized model object.
     """
-    
+
+    weight_path = files("eric_ai.inference").joinpath("eric_ai_v1.pt")
+    token_map_path = files("eric_ai.tokenizer").joinpath("token_map_v1.json")
+
     vocab_size = read_json(path=token_map_path)["vocab_size"]
 
     model = DeepNarrow(vocab_size=vocab_size)
@@ -33,12 +56,13 @@ def initialize_model(token_map_path=token_map_path, weight_path=weight_path):
     return model
 
 
-def generate(model, tokenized_input, token_map_path=token_map_path, max_generation=50):
+def generate(model, tokenized_input, max_generation=50):
     """
     Takes a model, tokenized input, and token map to 
     generate text. Returns a list of generated tokens.
     """
 
+    token_map_path = files("eric_ai.tokenizer").joinpath("token_map_v1.json")
     token_map = read_json(path=token_map_path)
     output = []
 
@@ -65,4 +89,4 @@ def generate(model, tokenized_input, token_map_path=token_map_path, max_generati
             tokenized_input.append(next_token_idx)
             output.append(next_token)
 
-    return output
+    return " ".join(output).strip()
